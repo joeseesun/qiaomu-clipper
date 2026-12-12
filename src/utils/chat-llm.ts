@@ -103,6 +103,13 @@ export function buildRequest(provider: Provider, model: ModelConfig, system: str
 			}
 		}
 	}
+	try {
+		if (new URL(url).hostname.toLowerCase() === 'api.perplexity.ai') {
+			headers['X-Pplx-Integration'] = 'qiaomu-clipper';
+		}
+	} catch {
+		// Ignore malformed URLs and let fetch surface the error.
+	}
 	return { url, init: { method: 'POST', headers, body: JSON.stringify(body) } };
 }
 

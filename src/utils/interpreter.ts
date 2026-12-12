@@ -219,6 +219,14 @@ export async function sendToLLM(promptContext: string, content: string, promptVa
 			};
 		}
 
+		try {
+			if (new URL(requestUrl).hostname.toLowerCase() === 'api.perplexity.ai') {
+				headers = { ...headers, 'X-Pplx-Integration': 'qiaomu-clipper' };
+			}
+		} catch {
+			// Ignore malformed URLs and let fetch surface the error.
+		}
+
 		debugLog('Interpreter', `Sending request to ${provider.name} API:`, requestBody);
 
 		const response = await fetch(requestUrl, {
